@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /scripts/
+Disallow: /.trae/
+Disallow: /.git/
+
+Sitemap: https://your-domain.com/sitemap.xml

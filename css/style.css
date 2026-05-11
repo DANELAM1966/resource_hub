@@ -241,7 +241,15 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-bottom: 8px;
+}
+
+.category-intro {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
   margin-bottom: 20px;
+  max-width: 800px;
 }
 
 .category-icon {

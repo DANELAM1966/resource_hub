@@ -9,6 +9,7 @@ SITE_DATA = {
       "id": "ai-tools",
       "name": "AI 工具",
       "icon": "🤖",
+      "intro": "收录 ChatGPT、DeepSeek、Claude、豆包、Kimi 等热门 AI 对话工具，涵盖 AI 绘画、AI 音乐、AI 搜索等品类，助你快速找到最适合的 AI 助手。",
       "links": [
         {
           "name": "ChatGPT",
@@ -100,6 +101,7 @@ SITE_DATA = {
       "id": "bt-search",
       "name": "磁力搜索",
       "icon": "🧲",
+      "intro": "精选 The Pirate Bay、1337x、YTS 等知名 BT 种子与磁力链接搜索引擎，资源覆盖电影、剧集、软件等多种类型。",
       "links": [
         {
           "name": "The Pirate Bay",
@@ -168,6 +170,7 @@ SITE_DATA = {
       "id": "movies",
       "name": "影视资源",
       "icon": "🎬",
+      "intro": "聚合豆瓣电影、IMDb、Bilibili、Netflix 等影视平台，提供电影评分、追剧管理、流媒体观影一站式导航。",
       "links": [
         {
           "name": "豆瓣电影",
@@ -231,6 +234,7 @@ SITE_DATA = {
       "id": "anime",
       "name": "动漫资源",
       "icon": "🎌",
+      "intro": "收录 MyAnimeList、Bangumi、Pixiv、MangaDex 等动漫资源站点，找番追番、插画创作、漫画阅读全方位导航。",
       "links": [
         {
           "name": "MyAnimeList",
@@ -295,6 +299,7 @@ SITE_DATA = {
       "id": "books",
       "name": "书籍资源",
       "icon": "📚",
+      "intro": "整理豆瓣读书、微信读书、Goodreads、鸠摩搜书等书籍资源平台，电子书搜索、在线借阅、读书社区一网打尽。",
       "links": [
         {
           "name": "豆瓣读书",
@@ -358,6 +363,7 @@ SITE_DATA = {
       "id": "tools",
       "name": "在线工具",
       "icon": "🔧",
+      "intro": "精选 Notion、Canva、Figma、TinyPNG 等实用在线工具，涵盖笔记协作、平面设计、图片处理、前端开发等效率工具。",
       "links": [
         {
           "name": "Notion",
@@ -429,6 +435,7 @@ SITE_DATA = {
       "id": "tests",
       "name": "趣味测试",
       "icon": "🧩",
+      "intro": "汇集 16Personalities、SBTI、星座测试、九型人格等热门趣味测试，MBTI 性格测试、心理测试、认知测试一站搞定。",
       "links": [
         {
           "name": "16Personalities",

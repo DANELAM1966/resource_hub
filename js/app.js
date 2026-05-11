@@ -23,6 +23,9 @@ function renderSection(category) {
   html += '<span class="category-icon">' + category.icon + '</span>';
   html += '<h2 class="category-title">' + category.name + '<span class="category-count"> · ' + category.links.length + ' 个</span></h2>';
   html += '</div>';
+  if (category.intro) {
+    html += '<p class="category-intro">' + category.intro + '</p>';
+  }
   html += '<div class="card-grid">';
   for (var i = 0; i < category.links.length; i++) {
     html += renderCard(category.links[i]);
