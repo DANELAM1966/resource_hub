@@ -68,9 +68,9 @@ SITE_DATA = {
         },
         {
           "name": "Copilot",
-          "url": "https://copilot.microsoft.com",
-          "domain": "copilot.microsoft.com",
-          "description": "微软出品的 AI 助手，集成 GPT 能力与 Office 办公生态",
+          "url": "https://www.bing.com/chat",
+          "domain": "www.bing.com",
+          "description": "微软出品的 AI 助手，通过 Bing Chat 即可使用，Office 办公生态深度集成",
           "tags": ["对话AI", "办公", "免费"]
         },
         {
@@ -439,9 +439,9 @@ SITE_DATA = {
         },
         {
           "name": "SBTI 性格测试",
-          "url": "https://www.apesk.com/sbti/",
-          "domain": "www.apesk.com",
-          "description": "最近爆火的 SBTI 人格测试，比传统 MBTI 更细分更年轻化",
+          "url": "https://sbti.one/",
+          "domain": "sbti.one",
+          "description": "2026 全网爆火的搞笑人格测试，31道题测出你的 SBTI 类型",
           "tags": ["SBTI", "性格", "热门"]
         },
         {

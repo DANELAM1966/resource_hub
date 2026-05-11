@@ -96,26 +96,26 @@ function loadFavicon(card, link) {
   }
 
   var urls = [
-    "https://" + link.domain + "/favicon.svg",
+    "https://favicon.im/" + link.domain + ".png",
     "https://" + link.domain + "/favicon.ico",
-    "https://" + link.domain + "/favicon.png",
-    "https://" + link.domain + "/apple-touch-icon.png",
     "https://www.google.com/s2/favicons?domain=" + link.domain + "&sz=64"
   ];
 
-  (function tryNext(i) {
-    if (i >= urls.length) return;
-    var t = new Image();
-    t.onload = function() {
-      img.src = urls[i];
-      img.style.display = "";
-      fb.style.display = "none";
-    };
-    t.onerror = function() {
-      tryNext(i + 1);
-    };
-    t.src = urls[i];
-  })(0);
+  var done = false;
+
+  for (var i = 0; i < urls.length; i++) {
+    (function(url) {
+      var t = new Image();
+      t.onload = function() {
+        if (done) return;
+        done = true;
+        img.src = url;
+        img.style.display = "";
+        fb.style.display = "none";
+      };
+      t.src = url;
+    })(urls[i]);
+  }
 }
 
 function initApp() {

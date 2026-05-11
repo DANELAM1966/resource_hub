@@ -63,29 +63,35 @@
 
 **关键前置条件：流量。** 所以初期重心是 SEO + 内容质量，不是广告。
 
-### Q4: 静态网页如何更新内容？
+### Q4: 静态网页如何更新内容？（✅ 已实现）
 
 更新流程设计：
 
 ```
-本地编辑链接数据 (JSON) → Git Push → GitHub Actions 自动构建 → GitHub Pages 自动部署
+编辑 data/links.json → node scripts/sync.js 同步 → node scripts/check_links.js 检测死链 → 本地验证 → Git Push → Pages 自动部署
 ```
 
-**两种更新方式：**
+**三种更新方式：**
 
-1. **手动编辑 JSON 数据文件**
-   - 所有网站链接存储在一个 `data/links.json` 中
-   - 新增/修改/删除链接只需编辑这个文件
-   - 适合：轻度更新
+1. **手动编辑 JSON + 一键脚本**
+   - 编辑 `data/links.json`，运行 `node scripts/sync.js` 自动生成 `data/data.js`
+   - 运行 `node scripts/check_links.js` 自动检测所有链接是否存活
+   - 或运行 `node scripts/maintain.js` 一键完成同步+检测
+   - 详见 [`MAINTENANCE.md`](../MAINTENANCE.md)
 
 2. **本地脚本辅助**
-   - 可写一个 Node.js / Python 脚本校验 JSON 格式、检查死链
-   - 适合：批量更新、质量检查
+   - `node scripts/sync.js` — JSON ↔ JS 数据同步，含格式校验
+   - `node scripts/check_links.js` — 死链检测（超时/DNS/HTTP状态全覆盖）
+   - `node scripts/maintain.js` — 一键维护（同步+检测）
+
+3. **GitHub Issues 接收反馈**
+   - 用户可提 Issue 反馈失效链接或推荐新站点
 
 **发布流程：**
 ```
-git add data/links.json
-git commit -m "新增: XX类别下添加3个AI网站"
+node scripts/maintain.js
+git add data/links.json data/data.js
+git commit -m "维护: 更新链接数据"
 git push origin main
 # GitHub Pages 自动部署，1-3分钟生效
 ```
@@ -116,7 +122,12 @@ project/
 ├── data/
 │   ├── data.js           # 核心数据源（JS 全局变量，<script> 直接引入）
 │   └── links.json        # JSON 副本（供脚本处理 / 校验）
+├── scripts/
+│   ├── maintain.js       # 一键维护（同步 + 死链检测）
+│   ├── sync.js           # 数据同步（JSON ↔ JS）
+│   └── check_links.js    # 死链检测
 ├── assets/               # 资源文件
+├── MAINTENANCE.md        # 维护操作指南
 └── README.md             # 项目说明 + 贡献指南
 ```
 
@@ -136,16 +147,13 @@ project/
 | **标签徽章** | JSON 数据中的 `tags` 数组 |
 | **点击跳转** | `<a>` 标签包裹整张卡片 |
 
-**Logo 获取策略（6 级自动回退）**：
-- 自动尝试 5 种常见 favicon 路径，无需手动存储任何图片
-  1. `https://域名/favicon.ico` — 传统 ICO 格式
-  2. `https://域名/favicon.png` — 现代 PNG 格式
-  3. `https://域名/favicon.svg` — 矢量 SVG 格式
-  4. `https://域名/apple-touch-icon.png` — Apple 标准图标
-  5. Google Favicon CDN（VPN 用户）
+**Logo 获取策略（3 源并行竞速，首达即用）**：
+- 无需手动存储任何图片，多个 URL 同时发起请求，谁先返回用谁
+  1. `https://favicon.im/域名.png` — Favicon.im（Cloudflare 全球 CDN，国内可用）
+  2. `https://域名/favicon.ico` — 目标站直连（国内站点最快）
+  3. Google Favicon CDN（VPN 用户可用）
 - 可选 `logo` 字段：在 JSON 数据中为任一站点点手动指定 logo 地址，跳过自动猜测直接使用
 - 全部失败时兜底：首字母圆形头像（CSS 实现）
-- 图片加载用 `onerror` 事件串联，上一级失败自动切换下一级
 
 ### 需求 B：简约但不简陋不廉价
 
@@ -259,7 +267,7 @@ project/
 | AdSense 广告 | 接入广告单元 | P2 |
 | 多语言 | 中/英文切换 | P3 |
 | 用户提交 | GitHub Issue 模板提交新链接 | P3 |
-| 死链检测 | 脚本自动检查链接有效性 | P3 |
+| 死链检测 | 脚本自动检查链接有效性 | ✅ 已实现 |
 
 ---
 
@@ -366,12 +374,19 @@ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
 ## 九、后续更新机制
 
-更新一个链接只需三步：
+更新一个链接：
 1. 编辑 `data/links.json`
-2. `git commit -m "更新: xxx"`
-3. `git push`
+2. 运行 `node scripts/sync.js`（自动同步到 `data/data.js`）
+3. 双击 `index.html` 本地验证
+4. `git commit -m "更新: xxx"` 并 `git push`
 
-维护者（你自己）操作成本极低。未来可扩展为通过 GitHub Issue 接收用户提交的链接，半自动化合并。
+定期死链检测：
+```bash
+node scripts/check_links.js          # 检测所有链接
+node scripts/maintain.js             # 一键同步+检测
+```
+
+维护者操作成本极低。未来可扩展为通过 GitHub Issue 接收用户提交的链接，半自动化合并。
 
 ---
 
@@ -381,7 +396,7 @@ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 |------|------|
 | 部分链接涉及版权灰色地带 | 网站本身仅提供链接索引，不存储内容；在页脚添加免责声明 |
 | GitHub Pages 对商业用途限制 | 个人导航站属于合理使用范围；若流量极大可迁移至 Cloudflare Pages / Vercel |
-| 链接失效 | 定期运行死链检测脚本；接收用户反馈 |
+| 链接失效 | 定期运行 `node scripts/check_links.js` 检测死链；接收用户反馈 |
 | 竞争激烈（已有很多导航站） | 差异化：专注于高质量筛选 + 简洁体验 + 长期维护 |
 
 ---
